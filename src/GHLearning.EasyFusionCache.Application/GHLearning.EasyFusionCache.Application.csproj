@@ -1,17 +1,11 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-	<PropertyGroup>
-		<TargetFramework>net9.0</TargetFramework>
-		<ImplicitUsings>enable</ImplicitUsings>
-		<Nullable>enable</Nullable>
-	</PropertyGroup>
-
 	<ItemGroup>
+		<!-- MediatR 13 起改為商業授權，固定使用最後的 Apache-2.0 版本 12.5.0，請勿升級主版本 -->
 		<PackageReference Include="MediatR" Version="12.5.0" />
-		<PackageReference Include="MassTransit.RabbitMQ" Version="8.5.3" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="9.0.9" />
-		<PackageReference Include="SequentialGuid" Version="4.0.6" />
-		<PackageReference Include="System.Linq.Async" Version="6.0.3" />
+		<!-- MassTransit 9 起改為商業授權，固定使用最後的 Apache-2.0 版本 8.5.x，請勿升級主版本 -->
+		<PackageReference Include="MassTransit.RabbitMQ" Version="8.5.13" />
+		<PackageReference Include="SequentialGuid" Version="7.0.0" />
 	</ItemGroup>
 
 	<ItemGroup>

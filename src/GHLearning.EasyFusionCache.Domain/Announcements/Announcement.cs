@@ -38,7 +38,7 @@ public class Announcement
 
 	public void Create(string title, string content, string createdBy)
 	{
-		Id = SequentialGuid.SequentialGuidGenerator.Instance.NewGuid();
+		Id = SequentialGuid.GuidV7.NewGuid();
 		Title = title;
 		Content = content;
 		CreatedBy = createdBy;
