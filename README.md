@@ -32,7 +32,7 @@ The sample is an announcement API (create, query, publish, archive, delete) back
 | `GHLearning.EasyFusionCache.Infrastructure` | MongoDB repository, FusionCache and Redis setup, messaging |
 | `GHLearning.EasyFusionCache.SharedKernel` | Shared building blocks |
 | `GHLearning.EasyFusionCache.WebApi` | `AnnouncementsController`, `Program.cs`, `Dockerfile` |
-| `tests/*` | Application tests |
+| `tests/*` | Application and Web API tests. No MongoDB, Redis or RabbitMQ server is needed. |
 
 ## Example
 

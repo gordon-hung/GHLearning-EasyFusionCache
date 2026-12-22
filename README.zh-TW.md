@@ -32,7 +32,7 @@ EasyFusionCache 是一個示範專案，展示如何在 **.NET 11** 中整合 [F
 | `GHLearning.EasyFusionCache.Infrastructure` | MongoDB Repository、FusionCache 與 Redis 設定、訊息傳遞 |
 | `GHLearning.EasyFusionCache.SharedKernel` | 共用元件 |
 | `GHLearning.EasyFusionCache.WebApi` | `AnnouncementsController`、`Program.cs`、`Dockerfile` |
-| `tests/*` | 應用層測試 |
+| `tests/*` | 應用層與 Web API 測試，不需要 MongoDB、Redis 或 RabbitMQ 伺服器。 |
 
 ## 範例程式碼
 
