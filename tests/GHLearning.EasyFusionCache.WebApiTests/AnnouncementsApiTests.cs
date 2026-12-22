@@ -3,9 +3,12 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 using CorrelationId;
 using GHLearning.EasyFusionCache.Domain.Announcements;
+using GHLearning.EasyFusionCache.Infrastructure;
 using GHLearning.EasyFusionCache.Infrastructure.Announcements.Tables;
 using MassTransit;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization;
 using MongoDB.Driver;
@@ -189,4 +192,15 @@ public sealed class AnnouncementsApiTests : IDisposable
 	[Fact]
 	public async Task OpenApi_DescribesTheEndpoints()
 		=> Assert.Contains("/api/announcements/{id}/publish", await _client.GetStringAsync("/openapi/v1.json"), StringComparison.OrdinalIgnoreCase);
+
+	[Fact]
+	public void MongoSettings_AllBindToTheOptions()
+	{
+		var settings = _factory.Services.GetRequiredService<IConfiguration>().GetSection(nameof(MongoOptions));
+		var options = _factory.Services.GetRequiredService<IOptions<MongoOptions>>().Value;
+
+		// A misspelled key would silently leave the default in place.
+		Assert.All(settings.GetChildren(), setting => Assert.NotNull(typeof(MongoOptions).GetProperty(setting.Key)));
+		Assert.Equal(settings["Database"], options.Database);
+	}
 }
