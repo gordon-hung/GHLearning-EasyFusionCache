@@ -1,10 +1,10 @@
-# ghlearning-easyfusioncache
+# ghlearning-fusioncache-sample
 
-[![.NET](https://github.com/gordon-hung/ghlearning-easyfusioncache/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-easyfusioncache/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-easyfusioncache) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-easyfusioncache/graph/badge.svg?token=D12HRpI8Yu)](https://codecov.io/github/gordon-hung/ghlearning-easyfusioncache)
+[![.NET](https://github.com/gordon-hung/ghlearning-fusioncache-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-fusioncache-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-fusioncache-sample) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-fusioncache-sample/graph/badge.svg?token=D12HRpI8Yu)](https://codecov.io/github/gordon-hung/ghlearning-fusioncache-sample)
 
 **English** | [繁體中文](README.zh-TW.md)
 
-EasyFusionCache is a sample project that shows how to integrate [FusionCache](https://github.com/ZiggyCreatures/FusionCache) in **.NET 11** to speed up data access and make the system more resilient.
+FusionCacheSample is a sample project that shows how to integrate [FusionCache](https://github.com/ZiggyCreatures/FusionCache) in **.NET 11** to speed up data access and make the system more resilient.
 
 The sample is an announcement API (create, query, publish, archive, delete) backed by MongoDB. Reads go through FusionCache with a Redis distributed cache and Redis backplane, so multiple instances stay consistent.
 
@@ -27,11 +27,11 @@ The sample is an announcement API (create, query, publish, archive, delete) back
 
 | Project | Responsibility |
 |---|---|
-| `GHLearning.EasyFusionCache.Domain` | Announcement aggregate and repository interfaces |
-| `GHLearning.EasyFusionCache.Application` | MediatR commands and queries |
-| `GHLearning.EasyFusionCache.Infrastructure` | MongoDB repository, FusionCache and Redis setup, messaging |
-| `GHLearning.EasyFusionCache.SharedKernel` | Shared building blocks |
-| `GHLearning.EasyFusionCache.WebApi` | `AnnouncementsController`, `Program.cs`, `Dockerfile` |
+| `GHLearning.FusionCacheSample.Domain` | Announcement aggregate and repository interfaces |
+| `GHLearning.FusionCacheSample.Application` | MediatR commands and queries |
+| `GHLearning.FusionCacheSample.Infrastructure` | MongoDB repository, FusionCache and Redis setup, messaging |
+| `GHLearning.FusionCacheSample.SharedKernel` | Shared building blocks |
+| `GHLearning.FusionCacheSample.WebApi` | `AnnouncementsController`, `Program.cs`, `Dockerfile` |
 | `tests/*` | Application and Web API tests. No MongoDB, Redis or RabbitMQ server is needed. |
 
 ## Example
@@ -58,7 +58,7 @@ Prerequisites: [.NET 11 SDK](https://dotnet.microsoft.com/download), MongoDB, Re
 dotnet restore
 dotnet build
 dotnet test
-dotnet run --project src/GHLearning.EasyFusionCache.WebApi
+dotnet run --project src/GHLearning.FusionCacheSample.WebApi
 ```
 
 Endpoints live under `/api/Announcements`.

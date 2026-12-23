@@ -1,10 +1,10 @@
-# ghlearning-easyfusioncache
+# ghlearning-fusioncache-sample
 
-[![.NET](https://github.com/gordon-hung/ghlearning-easyfusioncache/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-easyfusioncache/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-easyfusioncache) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-easyfusioncache/graph/badge.svg?token=D12HRpI8Yu)](https://codecov.io/github/gordon-hung/ghlearning-easyfusioncache)
+[![.NET](https://github.com/gordon-hung/ghlearning-fusioncache-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-fusioncache-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-fusioncache-sample) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-fusioncache-sample/graph/badge.svg?token=D12HRpI8Yu)](https://codecov.io/github/gordon-hung/ghlearning-fusioncache-sample)
 
 [English](README.md) | **繁體中文**
 
-EasyFusionCache 是一個示範專案，展示如何在 **.NET 11** 中整合 [FusionCache](https://github.com/ZiggyCreatures/FusionCache)，用來提升資料存取效能並強化系統穩定性。
+FusionCacheSample 是一個示範專案，展示如何在 **.NET 11** 中整合 [FusionCache](https://github.com/ZiggyCreatures/FusionCache)，用來提升資料存取效能並強化系統穩定性。
 
 範例是以 MongoDB 為儲存的公告 API（建立、查詢、發布、歸檔、刪除）。讀取經過 FusionCache，並以 Redis 作為分散式快取與 backplane，讓多個執行個體保持一致。
 
@@ -27,11 +27,11 @@ EasyFusionCache 是一個示範專案，展示如何在 **.NET 11** 中整合 [F
 
 | 專案 | 職責 |
 |---|---|
-| `GHLearning.EasyFusionCache.Domain` | 公告聚合與 Repository 介面 |
-| `GHLearning.EasyFusionCache.Application` | MediatR command 與 query |
-| `GHLearning.EasyFusionCache.Infrastructure` | MongoDB Repository、FusionCache 與 Redis 設定、訊息傳遞 |
-| `GHLearning.EasyFusionCache.SharedKernel` | 共用元件 |
-| `GHLearning.EasyFusionCache.WebApi` | `AnnouncementsController`、`Program.cs`、`Dockerfile` |
+| `GHLearning.FusionCacheSample.Domain` | 公告聚合與 Repository 介面 |
+| `GHLearning.FusionCacheSample.Application` | MediatR command 與 query |
+| `GHLearning.FusionCacheSample.Infrastructure` | MongoDB Repository、FusionCache 與 Redis 設定、訊息傳遞 |
+| `GHLearning.FusionCacheSample.SharedKernel` | 共用元件 |
+| `GHLearning.FusionCacheSample.WebApi` | `AnnouncementsController`、`Program.cs`、`Dockerfile` |
 | `tests/*` | 應用層與 Web API 測試，不需要 MongoDB、Redis 或 RabbitMQ 伺服器。 |
 
 ## 範例程式碼
@@ -58,7 +58,7 @@ var user = await cache.GetOrSetAsync(
 dotnet restore
 dotnet build
 dotnet test
-dotnet run --project src/GHLearning.EasyFusionCache.WebApi
+dotnet run --project src/GHLearning.FusionCacheSample.WebApi
 ```
 
 端點位於 `/api/Announcements`。
